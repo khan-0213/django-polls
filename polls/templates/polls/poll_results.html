@@ -1,0 +1,14 @@
+{% extends 'polls/base.html' %}
+
+{% block title %}Natijalar{% endblock %}
+
+{% block content %}
+    <h1>{{ poll.question }}</h1>
+    <h2>Natijalar</h2>
+    <ul>
+        {% for choice in poll.choices.all %}
+            <li>{{ choice.text }}: {{ choice.votes }} ovoz</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{% url 'poll_list' %}">So'rovnomalar ro'yxatiga qaytish</a></p>
+{% endblock %}

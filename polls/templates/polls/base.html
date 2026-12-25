@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Polls{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h2>
+            <a href="{% url 'poll_list' %}">
+                Bosh sahifa
+            </a>
+        </h2>
+        <h1>
+            So'rovnoma yaratish ilovasi
+        </h1>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <h2>@So'rovnoma app ~ 2026</h2>
+    </footer>
+</body>
+</html>

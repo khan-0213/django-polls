@@ -1,0 +1,27 @@
+{% extends 'polls/base.html' %}
+
+{% block title %}Poll About{% endblock %}
+
+{% block content %}
+    <h1>
+        {{ poll.question }}
+    </h1>
+    <form method="post" action="{% url 'vote' poll.pk %}">
+        {% csrf_token %}
+        {% for choice in poll.choices.all %}
+            <p>
+                <label>
+                    <input type="radio" name="choice" value="{{ choice.pk }}" required>
+                    {{ choice.text }}
+                </label>
+            </p>
+        {% endfor %}
+        <button type="submit">Ovoz berish</button>
+    </form>
+    <p>
+        Muallif: {{ poll.created_by }}
+    </p>
+    <p>
+        Yaratilgan sana: {{ poll.created_at }}
+    </p>
+{% endblock %}

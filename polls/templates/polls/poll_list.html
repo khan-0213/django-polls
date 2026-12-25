@@ -1,0 +1,20 @@
+{% extends 'polls/base.html' %}
+
+{% block title %}Polls List{% endblock %}
+
+{% block content %}
+    <h1>So'rovnomalar</h1>
+    <ul>
+        {% for poll in polls %}
+            <li>
+                <a href="{% url 'poll_detail' poll.pk %}">
+                    {{ poll }}
+                </a>
+            </li>
+        {% empty %}
+            <li>
+                Hali so'rovnomalar mavjud emas
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}
