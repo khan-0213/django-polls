@@ -1,9 +1,10 @@
 ## Django Polls App
 
-
+Bu So'rovnoma yaratish ilovasi 
 
 ## Imkoniyatlar
 
+Bu ilovada So'rovnoma yaratishingiz va So'rovnomaga variantlar qo'shishingiz mumkin
 
 
 ## Ishga tushirish
