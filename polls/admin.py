@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Poll, Choice
+from .models import Poll, Choice, Vote
 
 # Register your models here.
 
@@ -14,5 +14,7 @@ class PollAdmin(admin.ModelAdmin):
     list_display = ['question', 'created_by', 'is_active', 'created_at']
     list_filter = ['is_active']
     search_fields = ['question']
+
+admin.site.register(Vote)
 
 

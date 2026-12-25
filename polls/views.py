@@ -1,7 +1,10 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import redirect, get_object_or_404
 from django.db.models import F
 from django.views.generic import ListView, DetailView
-from .models import Poll, Choice
+from .models import Poll, Choice, Vote
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.db import transaction, IntegrityError
 
 # Create your views here.
 
@@ -36,11 +39,31 @@ class PollResultView(DetailView):
 
 
 
+@login_required
 def vote(request, pk):
     poll = get_object_or_404(Poll, pk=pk, is_active=True)
-    if request.method == "POST":
+
+    if request.method == 'POST':
         choice_id = request.POST.get('choice')
+        if not choice_id:
+            messages.error(request, "Variant tanlang")
+            return redirect('poll_detail', pk=poll.pk)
+
         choice = get_object_or_404(Choice, pk=choice_id, poll=poll)
-        Choice.objects.filter(pk=choice.pk).update(votes=F('votes') + 1)
+
+        if Vote.objects.filter(user=request.user, poll=poll).exists():
+            messages.error(request, "Siz bu so'rovnomaga ovoz bergansiz")
+            return redirect('poll_results', pk=poll.pk)
+
+        try:
+            with transaction.atomic():
+                Vote.objects.create(user=request.user, poll=poll, choice=choice)
+                Choice.objects.filter(pk=choice.pk).update(votes=F('votes') + 1)
+        except IntegrityError:
+            messages.error(request, "Siz bu so'rovnomaga ovoz bergansiz")
+            return redirect('poll_results', pk=poll.pk)
+
+        messages.success(request, "Ovozingiz qabul qilindi")
+
     return redirect('poll_results', pk=poll.pk)
 
