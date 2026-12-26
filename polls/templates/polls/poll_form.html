@@ -3,6 +3,9 @@
 {% block title %}Poll create{% endblock %}
 
 {% block content %}
+<h1>
+    {{ formset.non_form_errors }}
+</h1>
     {% if poll.question %}
         <h2>So'rovnomani Taxrirlash</h2>
     {% else %}
