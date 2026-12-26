@@ -24,4 +24,10 @@
     <p>
         Yaratilgan sana: {{ poll.created_at }}
     </p>
+    {% if user == poll.created_by %}
+    <p>
+        <a href="{% url 'edit' poll.pk %}">Taxrirlash</a>
+        <a href="#">O'chirish</a>
+    </p>
+    {% endif %}
 {% endblock %}
