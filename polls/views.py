@@ -1,10 +1,13 @@
 from django.shortcuts import redirect, get_object_or_404
+from django.urls import reverse_lazy
 from django.db.models import F
-from django.views.generic import ListView, DetailView
+from django.views.generic import ListView, DetailView, CreateView
 from .models import Poll, Choice, Vote
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction, IntegrityError
+from django.contrib.auth.mixins import LoginRequiredMixin
+from .forms import ChoiceFormSet
 
 # Create your views here.
 
@@ -35,6 +38,32 @@ class PollResultView(DetailView):
 
     def get_queryset(self):
         return Poll.objects.filter(is_active=True)
+
+
+class PollCreateView(LoginRequiredMixin, CreateView):
+    model = Poll
+    fields = ['question', 'is_active']
+    template_name = 'polls/poll_form.html'
+    success_url = reverse_lazy('poll_list')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if self.request.POST:
+            context['formset'] = ChoiceFormSet(self.request.POST)
+        else:
+            context['formset'] = ChoiceFormSet()
+        return context
+
+    def form_valid(self, form):
+        context = self.get_context_data()
+        formset = context['formset']
+        form.instance.created_by = self.request.user
+        if formset.is_valid():
+            self.object = form.save()
+            formset.instance = self.object
+            formset.save()
+            return redirect(self.success_url)
+        return self.render_to_response(self.get_context_data(form=form))
 
 
 

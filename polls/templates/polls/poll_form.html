@@ -1,0 +1,28 @@
+{% extends 'polls/base.html' %}
+
+{% block title %}Poll create{% endblock %}
+
+{% block content %}
+    {% if poll.question %}
+        <h2>So'rovnomani Taxrirlash</h2>
+    {% else %}
+        <h2>So'rovnoma Yaratish</h2>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <h3>Variantlar</h3>
+        {{ formset.management_form }}
+        {% for f in formset %}
+            {{ f.as_p }}
+        {% endfor %}
+        <button type="submit">
+            {% if poll.question %}
+                Taxrirlash
+            {% else %}
+                Yaratish
+            {% endif %}
+        </button>
+    </form>
+{% endblock %}

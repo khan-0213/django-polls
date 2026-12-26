@@ -4,6 +4,11 @@
 
 {% block content %}
     <h1>So'rovnomalar</h1>
+    <p>
+        <a href="{% url 'create' %}">
+            So'rovnoma yaratish
+        </a>
+    </p>
     <ul>
         {% for poll in polls %}
             <li>
