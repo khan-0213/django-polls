@@ -1,16 +1,27 @@
-from django.shortcuts import redirect, get_object_or_404
+from django.shortcuts import redirect, get_object_or_404, render
 from django.urls import reverse_lazy
 from django.db.models import F
-from django.views.generic import ListView, DetailView, CreateView, UpdateView
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from .models import Poll, Choice, Vote
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction, IntegrityError
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from .forms import ChoiceFormSet
+from django.contrib.auth.forms import UserCreationForm
 
 # Create your views here.
 
+def register(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form = UserCreationForm()
+
+    return render(request, 'registration/register.html', context={'form':form})
 
 
 class PollListView(ListView):
@@ -94,7 +105,13 @@ class PollUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
         return poll.created_by == self.request.user
 
 
+class PollDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+    model = Poll
+    template_name = 'polls/poll_delete.html'
+    success_url = reverse_lazy('poll_list')
 
+    def test_func(self):
+        return self.get_object().created_by == self.request.user
 
 
 @login_required

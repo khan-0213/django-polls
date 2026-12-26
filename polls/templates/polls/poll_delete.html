@@ -1,0 +1,10 @@
+{% extends 'polls/base.html' %}
+
+{% block content %}
+    <h1>"{{ poll.question }}" ni o'chirishni istaysizmi?</h1>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">O'chirish</button>
+    </form>
+    <a href="{% url 'poll_detail' poll.pk %}">Bekor qilish</a>
+{% endblock %}

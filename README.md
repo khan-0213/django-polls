@@ -4,7 +4,7 @@ Bu So'rovnoma yaratish ilovasi
 
 ## Imkoniyatlar
 
-Bu ilovada So'rovnoma yaratishingiz va So'rovnomaga variantlar qo'shishingiz mumkin
+Bu ilovada So'rovnoma yaratishingiz va So'rovnomaga variantlar qo'shishingiz, taxrirlash, o'chirish, ovoz berish, tizimga kirgan bita user bitta ovoz bera olishi mumkin
 
 
 ## Ishga tushirish

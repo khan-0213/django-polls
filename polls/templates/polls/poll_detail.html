@@ -26,8 +26,8 @@
     </p>
     {% if user == poll.created_by %}
     <p>
-        <a href="{% url 'edit' poll.pk %}">Taxrirlash</a>
-        <a href="#">O'chirish</a>
+        <a href="{% url 'poll_edit' poll.pk %}">Tahrirlash</a>
+        <a href="{% url 'poll_delete' poll.pk %}">O'chirish</a>
     </p>
     {% endif %}
 {% endblock %}

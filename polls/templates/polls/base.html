@@ -9,12 +9,31 @@
         {% for message in messages %}
             <p>{{ message }}</p>
         {% endfor %}
+
         <h2>
             <a href="{% url 'poll_list' %}">
                 Bosh sahifa
             </a>
         </h2>
-
+        {% if user.is_authenticated %}
+            <h3>
+                Xush kelibsiz! {{ user.username }}
+            </h3>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Chiqish</button>
+            </form>
+        {% else %}
+            <p>
+                <a href="{% url 'login' %}">
+                    Kirish
+                </a> | 
+                <a href="{% url 'register' %}">
+                    Ro'yxatdan o'tish
+                </a>
+            </p>
+        {% endif %}
+            
         <h1>
             So'rovnoma yaratish ilovasi
         </h1>
